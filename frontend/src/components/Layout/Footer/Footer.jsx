@@ -75,10 +75,10 @@ const Footer = () => {
         <div>
           <h2 className={heading}>Follow Us</h2>
           <ul className="flex flex-wrap gap-3">
-            <li><a href="https://facebook.com/your-page" target="_blank" rel="noreferrer" aria-label="Facebook" className={social}><FaFacebookF size={18} /></a></li>
+            <li><a href="https://www.facebook.com/iitofficialpakistan" target="_blank" rel="noreferrer" aria-label="Facebook" className={social}><FaFacebookF size={18} /></a></li>
             <li><a href="https://x.com/your-page" target="_blank" rel="noreferrer" aria-label="X (Twitter)" className={social}><FaXTwitter size={18} /></a></li>
-            <li><a href="https://linkedin.com/company/your-page" target="_blank" rel="noreferrer" aria-label="LinkedIn" className={social}><FaLinkedin size={18} /></a></li>
-            <li><a href="https://instagram.com/your-page" target="_blank" rel="noreferrer" aria-label="Instagram" className={social}><FaInstagram size={18} /></a></li>
+            <li><a href="https://www.linkedin.com/company/iitofficialpakistan/posts/?feedView=all" target="_blank" rel="noreferrer" aria-label="LinkedIn" className={social}><FaLinkedin size={18} /></a></li>
+            <li><a href="https://www.instagram.com/iit_qasimabad?knvt=MWVsYXlucWZuemN5NA%3D%3D" target="_blank" rel="noreferrer" aria-label="Instagram" className={social}><FaInstagram size={18} /></a></li>
           </ul>
         </div>
 
