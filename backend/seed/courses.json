@@ -1,0 +1,194 @@
+[
+  {
+    "title": "Web Development",
+    "description": "Learn to build modern, responsive websites and web apps from scratch with HTML, CSS, JavaScript and React, then deploy them online.",
+    "level": "Beginner to advanced",
+    "duration": "6 months",
+    "icon": "FaCode",
+    "image": "web-development.png",
+    "newBadge": false,
+    "lessons": [
+      {
+        "title": "HTML5 fundamentals"
+      },
+      {
+        "title": "CSS3, Flexbox and Grid"
+      },
+      {
+        "title": "JavaScript essentials"
+      },
+      {
+        "title": "React components and hooks"
+      },
+      {
+        "title": "Node.js and REST APIs"
+      },
+      {
+        "title": "Deploying your project"
+      }
+    ],
+    "totalFee": 60000,
+    "durationMonths": 6,
+    "startDate": "2026-12-01"
+  },
+  {
+    "title": "Python Programming",
+    "description": "Start programming with Python: syntax, data structures, file handling and small real-world projects including automation scripts.",
+    "level": "Beginner",
+    "duration": "3 months",
+    "icon": "FaPython",
+    "image": "python-programming.png",
+    "newBadge": true,
+    "lessons": [
+      {
+        "title": "Variables, data types and operators"
+      },
+      {
+        "title": "Conditions and loops"
+      },
+      {
+        "title": "Functions and modules"
+      },
+      {
+        "title": "Lists, dictionaries and sets"
+      },
+      {
+        "title": "Working with files"
+      },
+      {
+        "title": "Final automation project"
+      }
+    ],
+    "totalFee": 24000,
+    "durationMonths": 3,
+    "startDate": "2026-12-01"
+  },
+  {
+    "title": "Graphic Designing",
+    "description": "Create logos, social media posts, posters and brand identities using Photoshop, Illustrator and Canva, with a portfolio at the end.",
+    "level": "Beginner",
+    "duration": "4 months",
+    "icon": "FaPaintBrush",
+    "image": "graphic-designing.png",
+    "newBadge": false,
+    "lessons": [
+      {
+        "title": "Design principles and color theory"
+      },
+      {
+        "title": "Photoshop essentials"
+      },
+      {
+        "title": "Illustrator and vector graphics"
+      },
+      {
+        "title": "Logo and brand identity"
+      },
+      {
+        "title": "Social media design"
+      },
+      {
+        "title": "Building your portfolio"
+      }
+    ],
+    "totalFee": 32000,
+    "durationMonths": 4,
+    "startDate": "2026-12-15"
+  },
+  {
+    "title": "Cyber Security",
+    "description": "Understand how attacks work and how to defend against them: network security, web vulnerabilities, ethical hacking basics and safe lab practice.",
+    "level": "Intermediate",
+    "duration": "5 months",
+    "icon": "FaShieldAlt",
+    "image": "cyber-security.png",
+    "newBadge": true,
+    "lessons": [
+      {
+        "title": "Security fundamentals"
+      },
+      {
+        "title": "Linux for security"
+      },
+      {
+        "title": "Network scanning and enumeration"
+      },
+      {
+        "title": "Web application vulnerabilities"
+      },
+      {
+        "title": "Password and system security"
+      },
+      {
+        "title": "Incident response basics"
+      }
+    ],
+    "totalFee": 50000,
+    "durationMonths": 5,
+    "startDate": "2027-01-05"
+  },
+  {
+    "title": "Mobile App Development",
+    "description": "Build Android and iOS apps with one codebase using React Native, from your first screen to publishing a working app.",
+    "level": "Intermediate",
+    "duration": "4 months",
+    "icon": "FaMobileAlt",
+    "image": "mobile-app-development.png",
+    "newBadge": false,
+    "lessons": [
+      {
+        "title": "JavaScript and React refresher"
+      },
+      {
+        "title": "React Native basics"
+      },
+      {
+        "title": "Navigation and layouts"
+      },
+      {
+        "title": "Working with APIs"
+      },
+      {
+        "title": "Storing data on the device"
+      },
+      {
+        "title": "Building and publishing"
+      }
+    ],
+    "totalFee": 40000,
+    "durationMonths": 4,
+    "startDate": "2027-01-05"
+  },
+  {
+    "title": "Computer Networking",
+    "description": "Learn how networks work: IP addressing, routing, switching and Wi-Fi, with hands-on labs to prepare for entry-level networking jobs and certifications.",
+    "level": "Beginner to intermediate",
+    "duration": "4 months",
+    "icon": "FaNetworkWired",
+    "image": "computer-networking.png",
+    "newBadge": false,
+    "lessons": [
+      {
+        "title": "Network basics and the OSI model"
+      },
+      {
+        "title": "IP addressing and subnetting"
+      },
+      {
+        "title": "Switching and VLANs"
+      },
+      {
+        "title": "Routing fundamentals"
+      },
+      {
+        "title": "Wi-Fi and network security"
+      },
+      {
+        "title": "Troubleshooting labs"
+      }
+    ],
+    "totalFee": 36000,
+    "durationMonths": 4,
+    "startDate": "2026-12-15"
+  }
+]

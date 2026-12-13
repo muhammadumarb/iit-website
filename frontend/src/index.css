@@ -1,0 +1,589 @@
+@import "tailwindcss";
+
+@keyframes slide-in {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+@keyframes slide-out {
+  from { transform: translateX(0);     opacity: 1; }
+  to   { transform: translateX(-100%); opacity: 0; }
+}
+.slide-in  { animation: slide-in 0.6s ease both; }
+.slide-out { animation: slide-out 0.6s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-in, .slide-out { animation-duration: 0.01s; }
+}
+/* Colors used across the site and the portals (some pages already used these names) */
+@theme {
+  --color-deep: #183D43;
+  --color-brand: #269079;
+  --color-mint: #DDF3EC;
+  --color-cloud: #F4F8F6;
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.card-in { animation: card-in 0.5s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .card-in { animation-duration: 0.01s; }
+}
+
+/* Printing a fee voucher: only the voucher itself goes on paper */
+@media print {
+  header, footer, aside, .no-print { display: none !important; }
+  /* toast notifications (react-hot-toast puts them in a fixed layer with z-index 9999) */
+  div[style*="z-index: 9999"] { display: none !important; }
+  body { background: #fff !important; }
+  .print-sheet { box-shadow: none !important; border: none !important; padding: 0 !important; margin: 0 !important; }
+  .print-copy { break-inside: avoid; }
+  @page { size: A4; margin: 12mm; }
+}
+
+/* ---------- Dark theme ----------
+   Turned on by the "dark" class on <html> (see ThemeToggle and index.html).
+   The pages are written with a small set of colours, so dark mode only has to re-colour those.
+   Screen only: a printed voucher always stays on white paper. */
+@media screen {
+  html.dark { color-scheme: dark; }
+  .dark body { background: #0A1D21; color: #E6F2EE; }
+
+  /* surfaces */
+  .dark .bg-white { background-color: #10292E; }
+  .dark .bg-cloud, .dark .bg-\[\#F4F8F6\] { background-color: #0A1D21; }
+  .dark .bg-mint, .dark .bg-\[\#DDF3EC\] { background-color: #153A3E; }
+  .dark .hover\:bg-cloud:hover, .dark .hover\:bg-mint:hover { background-color: #153A3E; }
+
+  /* text */
+  .dark .text-deep, .dark .text-\[\#183D43\] { color: #E6F2EE; }
+  .dark .text-\[\#52666A\] { color: #B5CCC6; }
+  .dark .text-\[\#647B7D\], .dark .text-\[\#647B7D\]\/70 { color: #9DB8B2; }
+  .dark .text-brand, .dark .text-\[\#269079\], .dark .text-\[\#207C68\] { color: #4CC9A3; }
+  .dark ::placeholder { color: #6F8D8A; }
+  .dark input, .dark select, .dark textarea { color: #E6F2EE; }
+
+  /* borders and dividers */
+  .dark .border-deep\/10, .dark .border-\[\#183D43\]\/10 { border-color: rgba(255, 255, 255, 0.1); }
+  .dark .border-deep\/15, .dark .border-deep\/20, .dark .border-\[\#183D43\]\/15, .dark .border-\[\#183D43\]\/20 { border-color: rgba(255, 255, 255, 0.18); }
+  .dark .border-deep, .dark .border-\[\#183D43\], .dark .border-deep\/70 { border-color: rgba(255, 255, 255, 0.4); }
+  .dark .divide-deep\/5 > :not(:last-child), .dark .divide-deep\/10 > :not(:last-child) { border-color: rgba(255, 255, 255, 0.08); }
+  .dark .hover\:border-deep:hover { border-color: rgba(255, 255, 255, 0.5); }
+
+  /* coloured badges and alert boxes */
+  .dark .bg-amber-50, .dark .bg-amber-100 { background-color: rgba(245, 158, 11, 0.18); }
+  .dark .text-amber-700, .dark .text-amber-800, .dark .text-amber-900 { color: #FCD34D; }
+  .dark .border-amber-200 { border-color: rgba(245, 158, 11, 0.4); }
+  .dark .bg-emerald-50, .dark .bg-emerald-100 { background-color: rgba(16, 185, 129, 0.18); }
+  .dark .text-emerald-700, .dark .text-emerald-800 { color: #6EE7B7; }
+  .dark .border-emerald-300 { border-color: rgba(16, 185, 129, 0.4); }
+  .dark .bg-red-50, .dark .bg-red-100 { background-color: rgba(239, 68, 68, 0.16); }
+  .dark .text-red-600, .dark .text-red-700, .dark .text-red-800 { color: #FCA5A5; }
+  .dark .border-red-200, .dark .border-red-400 { border-color: rgba(239, 68, 68, 0.5); }
+  .dark .bg-sky-100 { background-color: rgba(14, 165, 233, 0.18); }
+  .dark .text-sky-800 { color: #7DD3FC; }
+  .dark .bg-slate-100, .dark .bg-slate-200 { background-color: rgba(148, 163, 184, 0.18); }
+  .dark .text-slate-600, .dark .text-slate-700 { color: #CBD5E1; }
+  .dark .bg-purple-100 { background-color: rgba(168, 85, 247, 0.2); }
+  .dark .text-purple-800 { color: #D8B4FE; }
+
+  /* these stay bright, so their text must stay dark (or white) */
+  .dark .bg-\[\#F2C14E\] { color: #183D43; }
+  .dark .bg-red-500, .dark .bg-red-600, .dark .bg-red-700, .dark .bg-brand, .dark .bg-\[\#269079\], .dark .bg-\[\#207C68\] { color: #fff; }
+}
+
+/* Responsive foundations shared by public pages and student/admin portals. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  width: 100%;
+  overflow-x: hidden;
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+img,
+video,
+svg {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled),
+a[href] {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid #65D9B5;
+  outline-offset: 3px;
+}
+
+/* Keep wide data tables inside their own scroll area instead of widening the page. */
+.overflow-x-auto {
+  max-width: 100%;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Inputs stay usable on phones and avoid iOS zoom caused by tiny text. */
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+
+  button,
+  [role="button"] {
+    min-height: 40px;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  .print-sheet {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ==========================================================
+   IIT responsive layout layer
+   Mobile-first fixes for the public homepage and shared shell.
+   ========================================================== */
+:root {
+  --iit-page-gutter: clamp(1rem, 4vw, 2.5rem);
+}
+
+body, #root, main, section, footer, header, nav, article, form {
+  min-width: 0;
+}
+
+.home-hero-slider {
+  isolation: isolate;
+  min-height: clamp(430px, 72svh, 680px);
+}
+.home-hero-track,
+.home-hero-slide {
+  min-height: inherit;
+}
+.home-hero-slide {
+  background-color: #071a20;
+  background-size: cover;
+}
+.home-hero-content {
+  padding-left: clamp(3.25rem, 8vw, 7rem);
+  padding-right: clamp(3.25rem, 8vw, 7rem);
+}
+
+.home-about-grid,
+.home-contact-grid,
+.site-footer-grid {
+  width: min(100%, 80rem);
+}
+.home-about-copy,
+.home-contact-card,
+.home-course-card {
+  min-width: 0;
+}
+.home-course-grid > * {
+  min-width: 0;
+}
+.home-course-card img {
+  max-width: 100%;
+}
+
+.story-rail {
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: .5rem;
+  -webkit-overflow-scrolling: touch;
+}
+.story-rail > div {
+  min-width: 0;
+}
+.success-stories figure {
+  overflow-wrap: anywhere;
+}
+
+.site-footer a,
+.site-navbar a,
+.site-navbar button {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  html { scroll-padding-top: 4.25rem; }
+
+  .site-navbar-inner {
+    gap: .65rem;
+    padding: .65rem .85rem;
+  }
+  .site-brand {
+    flex: 1 1 auto;
+    gap: .55rem;
+    max-width: calc(100% - 6.25rem);
+  }
+  .site-brand > div:first-child {
+    width: 2.55rem;
+    height: 2.55rem;
+    flex: 0 0 2.55rem;
+  }
+  .site-brand-copy h3 {
+    font-size: .82rem;
+    line-height: 1.15;
+  }
+  .site-brand-copy p {
+    font-size: .68rem;
+    line-height: 1.25;
+  }
+  .site-navbar-inner > div:last-of-type {
+    margin-left: auto;
+    gap: .4rem;
+  }
+  .site-mobile-menu {
+    max-height: min(72svh, 34rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .site-mobile-menu a,
+  .site-mobile-menu button {
+    min-height: 2.75rem;
+    padding: .7rem .85rem;
+  }
+
+  .home-hero-slider {
+    min-height: 470px;
+    height: min(76svh, 620px);
+    border-radius: 1.1rem;
+  }
+  .home-hero-track,
+  .home-hero-slide {
+    min-height: 100%;
+    height: 100%;
+  }
+  .home-hero-slide {
+    align-items: center;
+    background-position: center !important;
+  }
+  .home-hero-content {
+    padding: 3.5rem 3.25rem 4.5rem;
+  }
+  .home-hero-content > div {
+    max-width: 100%;
+  }
+  .home-hero-content h1,
+  .home-hero-content h2 {
+    margin-top: 1rem;
+    font-size: clamp(1.9rem, 8.2vw, 2.65rem);
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+  }
+  .home-hero-content p {
+    margin-top: .9rem;
+    font-size: .9rem;
+    line-height: 1.55;
+  }
+  .home-hero-content a {
+    margin-top: 1.15rem;
+    min-height: 2.8rem;
+    padding: .7rem 1rem;
+  }
+  .home-hero-slider > button {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 1.5rem;
+  }
+  .home-hero-slider > div:last-child {
+    padding: 0 1rem .9rem;
+  }
+
+  .home-about > div:first-child {
+    padding: 3.25rem 1rem 0;
+  }
+  .home-about-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.75rem;
+    padding: 2rem 1.1rem 3.5rem;
+  }
+  .home-about-grid > div:first-child {
+    width: min(100%, 22rem);
+    margin-inline: auto;
+  }
+  .home-about-grid > div:first-child > div {
+    max-width: 100%;
+  }
+  .home-about-copy p {
+    text-align: left;
+    font-size: .98rem;
+    line-height: 1.75;
+  }
+  .home-about-copy li {
+    gap: .8rem;
+  }
+  .home-about-copy li > span:first-child {
+    width: 2.8rem;
+    height: 2.8rem;
+    flex: 0 0 2.8rem;
+    border-radius: .85rem;
+    font-size: 1rem;
+  }
+  .home-about-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: .65rem;
+  }
+  .home-about-actions > a:first-child {
+    width: 100%;
+    text-align: center;
+  }
+  .home-about-actions > a:last-child {
+    align-self: flex-start;
+  }
+
+  .home-courses > div {
+    padding: 3.5rem 1rem;
+  }
+  .home-course-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .home-course-card {
+    width: 100%;
+    border-radius: 1.1rem;
+  }
+  .home-course-card > div:first-child {
+    height: clamp(135px, 42vw, 190px);
+  }
+  .home-course-card > div:nth-child(2) {
+    padding: 1rem 1rem .35rem;
+  }
+  .home-course-card h3 {
+    min-height: 0;
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+  .home-course-card > div:last-child {
+    gap: .75rem;
+    padding: .85rem 1rem;
+    flex-wrap: wrap;
+  }
+  .home-course-card > div:last-child span {
+    white-space: normal;
+    text-align: right;
+  }
+
+  .home-stats-inner {
+    padding: 3.5rem 1rem;
+  }
+  .home-stats-inner > div {
+    gap: 2.5rem;
+  }
+  .home-stats-inner > div > div {
+    padding-inline: .5rem;
+  }
+  .home-stats-inner a {
+    margin-top: 2.5rem;
+    max-width: 100%;
+    padding: .8rem 1rem .8rem 1.25rem;
+    font-size: .95rem;
+  }
+
+  .home-stories-inner {
+    padding: 3.5rem 1rem;
+  }
+  .home-stories-inner header h2 {
+    font-size: clamp(2rem, 9vw, 2.65rem);
+  }
+  .home-stories-inner .story-rail {
+    margin-inline: -.35rem;
+    padding-inline: .1rem;
+  }
+  .home-stories-inner .story-rail > div {
+    width: 100%;
+    padding-inline: .25rem;
+  }
+  .home-stories-inner .story-rail figure {
+    min-height: 0;
+    padding: 1.2rem;
+    border-radius: 1.1rem;
+  }
+  .home-stories-inner .story-rail blockquote {
+    font-size: .95rem;
+    line-height: 1.65;
+  }
+  .home-stories-inner .story-rail figcaption {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+  }
+
+  .home-contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding: 3.5rem 1rem;
+  }
+  .home-contact-grid > div:first-child p {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .home-contact-card {
+    padding: 1.15rem;
+    border-radius: 1.15rem;
+  }
+  .home-contact-card form {
+    gap: 1rem;
+  }
+  .home-contact-card input,
+  .home-contact-card textarea {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .site-footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding: 3rem 1.1rem;
+  }
+  .site-footer-grid > div {
+    min-width: 0;
+  }
+  .site-footer-grid p,
+  .site-footer-grid a,
+  .site-footer-grid li {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (min-width: 480px) and (max-width: 767px) {
+  .home-course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .home-hero-slider { min-height: 560px; }
+  .home-hero-content { padding-inline: 5rem; }
+  .home-course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-about-grid,
+  .home-contact-grid { gap: 2.5rem; }
+}
+
+@media (max-width: 360px) {
+  .site-brand-copy p { max-width: 8.5rem; }
+  .home-hero-content { padding-inline: 2.85rem; }
+  .home-hero-content h1,
+  .home-hero-content h2 { font-size: 1.8rem; }
+  .home-hero-slider > button { width: 2rem; height: 2rem; }
+  .home-stories-inner .story-rail figure { padding: 1rem; }
+}
+
+
+/* Final mobile polish: floating contact action and carousel pagination. */
+.iit-whatsapp-float {
+  position: fixed !important;
+  right: max(1rem, env(safe-area-inset-right)) !important;
+  bottom: max(1rem, env(safe-area-inset-bottom)) !important;
+  left: auto !important;
+  top: auto !important;
+  z-index: 70 !important;
+  margin: 0 !important;
+  transform: none !important;
+  width: auto;
+  max-width: calc(100vw - 2rem);
+}
+
+.iit-whatsapp-float__button {
+  width: 3.5rem;
+  height: 3.5rem;
+  min-height: 3.5rem;
+  flex: 0 0 3.5rem;
+}
+
+@media (max-width: 640px) {
+  .iit-whatsapp-float {
+    right: max(.85rem, env(safe-area-inset-right)) !important;
+    bottom: max(.85rem, env(safe-area-inset-bottom)) !important;
+  }
+
+  .iit-whatsapp-float__button {
+    width: 3rem;
+    height: 3rem;
+    min-height: 3rem;
+    flex-basis: 3rem;
+  }
+
+  .iit-whatsapp-float__button svg {
+    width: 1.55rem;
+    height: 1.55rem;
+  }
+
+  /* The global 40px minimum button height was stretching tiny carousel dots. */
+  .hero-slider-dot,
+  .story-slider-dot {
+    min-height: 0 !important;
+    height: 8px !important;
+    padding: 0 !important;
+    flex: 0 0 auto;
+    border-radius: 9999px;
+  }
+
+  .hero-slider-dot[aria-current="true"],
+  .story-slider-dot[aria-current="true"] {
+    width: 24px !important;
+  }
+
+  .hero-slider-dot:not([aria-current="true"]),
+  .story-slider-dot:not([aria-current="true"]) {
+    width: 8px !important;
+  }
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Ayesha Khan",
+    "course": "Web Development",
+    "quote": "I started with zero coding knowledge. Six months later I got my first job as a junior web developer.",
+    "photo": "",
+    "isPublished": true
+  },
+  {
+    "name": "Hamza Ali",
+    "course": "Graphic Designing",
+    "quote": "The practical projects built my portfolio, and I now take freelance design clients every month.",
+    "photo": "",
+    "isPublished": true
+  },
+  {
+    "name": "Sara Malik",
+    "course": "Python Programming",
+    "quote": "The teachers explain every step patiently. I automated my office reports within weeks of finishing the course.",
+    "photo": "",
+    "isPublished": true
+  },
+  {
+    "name": "Bilal Ahmed",
+    "course": "Cyber Security",
+    "quote": "The lab sessions felt like real work. They helped me land an internship in a security team.",
+    "photo": "",
+    "isPublished": true
+  }
+]
