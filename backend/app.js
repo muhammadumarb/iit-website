@@ -35,7 +35,7 @@ app.use('/api', limits.api)
 app.use('/uploads', express.static(path.join(__dirname, 'uploads/public'), { index: false, dotfiles: 'ignore' }))
 
 app.get('/api/health', (req, res) => res.json({ success: true, status: 'ok' }))
-
+app.get('/', (req, res) => res.send('API is running'))
 app.use('/api/auth', require('./Router/User.router'))
 app.use('/api/course', require('./Router/Courses.router'))
 app.use('/api/events', require('./Router/Events.router'))
